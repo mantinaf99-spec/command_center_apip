@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>APIP Command Center — Inspektorat Kabupaten Way Kanan</title>
+  <meta name="description" content="Sistem Pengawasan Berbasis Elektronik & Ekosistem 10 Aplikasi APIP Inspektorat Kabupaten Way Kanan.">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="APIP Center">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="APIP Command Center — Inspektorat Kabupaten Way Kanan">
+  <meta property="og:description" content="Kokpit Eksekutif Pengawasan Berbasis Elektronik — Inspektorat Kabupaten Way Kanan.">
+  <meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Lambang_Kabupaten_Way_Kanan.png?width=250">
+
+  <link rel="icon" type="image/png" href="https://commons.wikimedia.org/wiki/Special:FilePath/Lambang_Kabupaten_Way_Kanan.png?width=250">
+  <link rel="apple-touch-icon" href="https://commons.wikimedia.org/wiki/Special:FilePath/Lambang_Kabupaten_Way_Kanan.png?width=250">
+  <link rel="manifest" href="/manifest.json">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #0b1224;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: #f8fafc;
+    }
+    #app-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border: 0;
+      display: block;
+      background: #0b1224;
+    }
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at 20% 20%, #1e293b 0%, #0f172a 55%, #070d1c 100%);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #splash.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .logo-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+    .subtitle {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fbbf24;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .spinner {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 3px solid rgba(251, 191, 36, 0.2);
+      border-top-color: #fbbf24;
+      animation: spin 0.85s linear infinite;
+      margin-top: 6px;
+    }
+    .hint {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+    #fallback-link {
+      margin-top: 6px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, background 0.2s ease;
+    }
+    #fallback-link.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #fallback-link:hover {
+      background: rgba(251, 191, 36, 0.25);
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="splash" role="status" aria-live="polite">
+    <div class="logo-wrap">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lambang_Kabupaten_Way_Kanan.png?width=250" alt="Lambang Kabupaten Way Kanan">
+    </div>
+    <div>
+      <div class="title">APIP Command Center</div>
+      <div class="subtitle">Inspektorat Kabupaten Way Kanan</div>
+    </div>
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="hint">Menghubungkan ke server Google Apps Script...</div>
+    <a id="fallback-link" href="https://script.google.com/macros/s/AKfycbzfCT2eJs6G_c8r-X45EA-VDOIxeBQDCsNwCVLxQbzAcYrEqO1epfl_7ewlLLGPsoLUvg/exec" target="_top" rel="noopener">Buka Langsung Aplikasi</a>
+  </div>
+
+  <iframe
+    id="app-frame"
+    src="https://script.google.com/macros/s/AKfycbzfCT2eJs6G_c8r-X45EA-VDOlxeBQDCsNwCVLxQbzAcYrEqO1epfI_7ewILLGPsoLUvg/exec"
+    title="APIP Command Center — Inspektorat Kabupaten Way Kanan"
+    allow="clipboard-read; clipboard-write; fullscreen"
+    referrerpolicy="no-referrer-when-downgrade"
+  ></iframe>
+
+  <script>
+    (function () {
+      var frame = document.getElementById('app-frame');
+      var splash = document.getElementById('splash');
+      var fallback = document.getElementById('fallback-link');
+      var hidden = false;
+
+      function hideSplash() {
+        if (hidden) return;
+        hidden = true;
+        splash.classList.add('hidden');
+      }
+
+      frame.addEventListener('load', function () {
+        setTimeout(hideSplash, 250);
+      });
+
+      setTimeout(function () {
+        if (!hidden) fallback.classList.add('visible');
+      }, 5000);
+
+      setTimeout(hideSplash, 12000);
+    })();
+  </script>
+</body>
+</html>
